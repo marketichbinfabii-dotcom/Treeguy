@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nympezz — Link Tree</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#7c3aed;
+      --muted:#9aa4b2;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(180deg, #071023 0%, #071428 60%), var(--bg);
+      color:#e6eef6;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+    .container{
+      width:100%;
+      max-width:420px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:18px;
+      padding:28px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+    .avatar {
+      width:92px;
+      height:92px;
+      border-radius:18px;
+      margin:0 auto 18px;
+      background: linear-gradient(135deg,var(--accent), #2dd4bf);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:800;
+      font-size:30px;
+      color:white;
+      letter-spacing:0.6px;
+    }
+    h1{
+      text-align:center;
+      margin:0 0 4px;
+      font-size:26px;
+      font-weight:800;
+    }
+    p.lead{
+      text-align:center;
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .links{
+      display:grid;
+      gap:12px;
+    }
+    .btn{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:14px 16px;
+      border-radius:12px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+      text-decoration:none;
+      color:inherit;
+      font-weight:600;
+      cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s ease;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-4px); box-shadow: 0 8px 20px rgba(10,10,20,0.5); }
+    .btn .emoji{ font-size:18px }
+    .btn.discord{ border-left:4px solid #5865f2; }
+    .btn.slither{ border-left:4px solid #ff5c5c; }
+    .btn.donate{ border-left:4px solid #ffd166; }
+    .small{
+      font-size:13px;
+      color:var(--muted);
+      text-align:center;
+      margin-top:12px;
+    }
+
+    /* Modal */
+    .modal-backdrop{
+      position:fixed;
+      inset:0;
+      background:rgba(2,6,23,0.6);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:80;
+      padding:20px;
+    }
+    .modal{
+      width:100%;
+      max-width:520px;
+      background:linear-gradient(180deg, #071226, #05101a);
+      border-radius:14px;
+      padding:18px;
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow:0 14px 50px rgba(2,6,23,0.7);
+    }
+    .modal h3{ margin:0 0 6px; font-size:18px; }
+    .modal p{ margin:0 0 14px; color:var(--muted); font-size:14px; }
+    .field{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      padding:10px;
+      background:var(--glass);
+      border-radius:10px;
+      margin-bottom:10px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .field .label{ font-size:12px; color:var(--muted); width:110px; }
+    .field .value{ font-family:monospace; font-size:13px; word-break:break-all; flex:1; }
+    .copy-btn{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      padding:8px 10px;
+      border-radius:8px;
+      font-weight:700;
+      cursor:pointer;
+      min-width:88px;
+    }
+    .close{
+      background:transparent;
+      border:0;
+      color:var(--muted);
+      cursor:pointer;
+      font-weight:600;
+    }
+    .toast{
+      position:fixed;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:28px;
+      background:#111827;
+      padding:10px 14px;
+      border-radius:10px;
+      color:#e6eef6;
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow:0 6px 24px rgba(2,6,23,0.6);
+      z-index:100;
+      font-size:13px;
+      display:none;
+    }
+
+    /* responsive */
+    @media (max-width:420px){
+      .avatar{ width:80px; height:80px; font-size:26px; }
+      .container{ padding:20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="region" aria-label="Nympezz Link Tree">
+    <div class="avatar" aria-hidden="true">NY</div>
+    <h1>Nympezz</h1>
+    <p class="lead">Hier sammeln sich meine Links — join, play & support ✨</p>
+
+    <div class="links">
+      <a class="btn discord" href="https://discord.gg/NcVEfRfYdj" target="_blank" rel="noopener noreferrer">
+        <span class="emoji">💬</span>
+        <span>Discord beitreten</span>
+      </a>
+
+      <a class="btn slither" href="https://www.damnbruh.com/?ref=darkle" target="_blank" rel="noopener noreferrer">
+        <span class="emoji">🕹️</span>
+        <span>Slither spielen</span>
+      </a>
+
+      <button class="btn donate" id="openDonate" aria-haspopup="dialog">
+        <span class="emoji">💖</span>
+        <span>Donate / Unterstützen</span>
+      </button>
+    </div>
+
+    <p class="small">Teile die Links gern — und danke fürs Supporten! ❤️</p>
+  </div>
+
+  <!-- Modal (hidden by default) -->
+  <div class="modal-backdrop" id="donateModal" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
+    <div class="modal">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <div>
+          <h3 id="donateTitle">Spenden / Support</h3>
+          <p>Wähle eine Methode und kopiere die Adresse — Danke! 🙏</p>
+        </div>
+        <div>
+          <button class="close" id="closeModal">Schließen ✕</button>
+        </div>
+      </div>
+
+      <div class="field" title="PayPal E-Mail">
+        <div class="label">PayPal</div>
+        <div class="value" id="paypal">nisskokalaki@gmail.com</div>
+        <button class="copy-btn" data-copy="nisskokalaki@gmail.com">Copy PayPal</button>
+      </div>
+
+      <div class="field" title="Bitcoin (BTC) Wallet">
+        <div class="label">BTC</div>
+        <div class="value" id="btc">bc1px4wsk44mnck097ptvsl7m0ll4vd3qmmga4mg0jppv43s2x0ucxmsewnjlu</div>
+        <button class="copy-btn" data-copy="bc1px4wsk44mnck097ptvsl7m0ll4vd3qmmga4mg0jppv43s2x0ucxmsewnjlu">Copy BTC</button>
+      </div>
+
+      <div class="field" title="Solana (SOL) Wallet">
+        <div class="label">SOL</div>
+        <div class="value" id="sol">GBgZ7YACfjJ5c8EzHprV9ZbDd8BP54CZrFpfQ43k76Kw</div>
+        <button class="copy-btn" data-copy="GBgZ7YACfjJ5c8EzHprV9ZbDd8BP54CZrFpfQ43k76Kw">Copy SOL</button>
+      </div>
+
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+        <button class="close" id="closeBottom">Fertig</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Kopiert!</div>
+
+  <script>
+    // Modal open/close
+    const openDonate = document.getElementById('openDonate');
+    const donateModal = document.getElementById('donateModal');
+    const closeModal = document.getElementById('closeModal');
+    const closeBottom = document.getElementById('closeBottom');
+    const toast = document.getElementById('toast');
+
+    function showModal(){
+      donateModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      // focus first copy button for accessibility
+      const firstCopy = donateModal.querySelector('.copy-btn');
+      if(firstCopy) firstCopy.focus();
+    }
+    function hideModal(){
+      donateModal.style.display = 'none';
+      document.body.style.overflow = '';
+      openDonate.focus();
+    }
+
+    openDonate.addEventListener('click', showModal);
+    closeModal.addEventListener('click', hideModal);
+    closeBottom.addEventListener('click', hideModal);
+
+    // Close modal on backdrop click (but not when clicking inside modal)
+    donateModal.addEventListener('click', (e) => {
+      if(e.target === donateModal) hideModal();
+    });
+
+    // Copy to clipboard + toast
+    const copyButtons = document.querySelectorAll('.copy-btn');
+    copyButtons.forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy');
+        try{
+          await navigator.clipboard.writeText(text);
+          showToast('Kopiert: ' + truncate(text));
+        } catch (err){
+          // fallback
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); showToast('Kopiert: ' + truncate(text)); }
+          catch(e){ showToast('Kopieren fehlgeschlagen'); }
+          ta.remove();
+        }
+      });
+    });
+
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.style.display = 'block';
+      toast.style.opacity = '1';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(()=> {
+        toast.style.opacity = '0';
+        setTimeout(()=> toast.style.display = 'none', 300);
+      }, 2000);
+    }
+
+    function truncate(s){
+      if(s.length>30) return s.slice(0,12)+'…'+s.slice(-10);
+      return s;
+    }
+
+    // Keyboard accessibility: Esc to close modal
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape' && donateModal.style.display === 'flex') hideModal();
+    });
+  </script>
+</body>
+</html>
